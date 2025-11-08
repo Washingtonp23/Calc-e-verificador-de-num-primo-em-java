@@ -2,12 +2,6 @@ import java.util.Arrays;
 import java.util.InputMismatchException;
 import java.util.Scanner;
 
-/**
- * Uma calculadora multifuncional que inclui:
- * 1. Operações básicas (+, -, *, /) com verificação de erros.
- * 2. Um verificador de primalidade otimizado.
- * 3. Um gerador de números primos usando o Crivo de Eratóstenes.
- */
 public class Calculadora {
 
     public static void main(String[] args) {
@@ -44,18 +38,14 @@ public class Calculadora {
                 }
             } catch (InputMismatchException e) {
                 System.out.println("Erro: Entrada inválida. Por favor, digite um número.");
-                scanner.next(); // Limpa o buffer do scanner
+                scanner.next(); 
             }
         }
 
         scanner.close();
     }
 
-    /**
-     * Módulo 1: Calculadora Básica
-     * Inclui um "verificador básico" para divisão por zero e entradas não
-     * numéricas.
-     */
+   
     private static void executarCalculadoraBasica(Scanner scanner) {
         try {
             System.out.print("Digite o primeiro número: ");
@@ -81,7 +71,7 @@ public class Calculadora {
                     resultado = num1 * num2;
                     break;
                 case '/':
-                    // Verificador Básico: Checagem de divisão por zero
+            
                     if (num2 == 0) {
                         System.out.println("Erro: Divisão por zero não é permitida.");
                         operacaoValida = false;
@@ -101,14 +91,11 @@ public class Calculadora {
         } catch (InputMismatchException e) {
             // Verificador Básico: Checagem de entrada não numérica
             System.out.println("Erro: Entrada inválida. Por favor, digite apenas números.");
-            scanner.next(); // Limpa o buffer
+            scanner.next(); 
         }
     }
 
-    /**
-     * Módulo 2: Verificador de Primo Otimizado
-     * Pede um número e verifica se ele é primo usando um método otimizado.
-     */
+
     private static void verificarPrimoOtimizado(Scanner scanner) {
         try {
             System.out.print("Digite um número para verificar se é primo: ");
@@ -126,13 +113,7 @@ public class Calculadora {
         }
     }
 
-    /**
-     * Função auxiliar para o Módulo 2.
-     * Implementa um "verificador otimizado" de primalidade.
-     * 1. Trata casos básicos (menor ou igual a 1, 2, 3).
-     * 2. Exclui todos os números pares (exceto 2).
-     * 3. Verifica divisores ímpares apenas até a raiz quadrada do número.
-     */
+
     private static boolean isPrimoOtimizado(long n) {
         // Casos base
         if (n <= 1)
@@ -140,14 +121,11 @@ public class Calculadora {
         if (n <= 3)
             return true;
 
-        // Elimina números pares e múltiplos de 3
+    
         if (n % 2 == 0 || n % 3 == 0)
             return false;
 
-        // Verifica apenas divisores ímpares a partir de 5
-        // Só precisamos checar até a raiz quadrada de n
-        // Incrementamos i em 6 (i = 5, 11, 17...) pois todos os primos
-        // maiores que 3 são da forma 6k ± 1.
+       
         for (long i = 5; i * i <= n; i = i + 6) {
             if (n % i == 0 || n % (i + 2) == 0) {
                 return false;
@@ -157,10 +135,6 @@ public class Calculadora {
         return true;
     }
 
-    /**
-     * Módulo 3: Gerador de Primos (Crivo de Eratóstenes)
-     * Gera todos os números primos até um limite 'n' especificado.
-     */
     private static void gerarPrimosCrivo(Scanner scanner) {
         try {
             System.out.print("Digite o número limite para gerar primos (ex: 100): ");
@@ -171,38 +145,37 @@ public class Calculadora {
                 return;
             }
 
-            // 1. Cria um array booleano "primo[0..n]"
+    
             boolean[] primo = new boolean[n + 1];
 
-            // 2. Inicializa todas as entradas como 'true' (potencialmente primos)
+            
             Arrays.fill(primo, true);
 
             // 3. O Crivo
             for (int p = 2; p * p <= n; p++) {
-                // Se primo[p] não foi alterado, então é um primo
+                
                 if (primo[p]) {
-                    // Atualiza todos os múltiplos de p (começando de p*p)
-                    // como 'false' (não primos)
+                    
                     for (int i = p * p; i <= n; i += p) {
                         primo[i] = false;
                     }
                 }
             }
 
-            // 4. Imprime os números primos
             System.out.println("Números primos até " + n + ":");
             for (int i = 2; i <= n; i++) {
                 if (primo[i]) {
                     System.out.print(i + " ");
                 }
             }
-            System.out.println(); // Nova linha no final
+            System.out.println(); 
 
         } catch (InputMismatchException e) {
             System.out.println("Erro: Entrada inválida. Por favor, digite um número inteiro positivo.");
-            scanner.next(); // Limpa o buffer
+            scanner.next(); 
         } catch (NegativeArraySizeException e) {
             System.out.println("Erro: O limite não pode ser negativo.");
         }
     }
+
 }
